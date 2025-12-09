@@ -1,0 +1,315 @@
+.form-viewer {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 40px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+}
+
+.form-viewer.loading-state,
+.form-viewer.error-state,
+.form-viewer.success-state {
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.back-home-link {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.back-home-link:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.form-viewer.loading-state .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.form-viewer.loading-state p,
+.form-viewer.error-state p,
+.form-viewer.success-state p {
+    color: white;
+    font-size: 1.1rem;
+}
+
+.form-viewer.error-state h2,
+.form-viewer.success-state h2 {
+    color: white;
+    margin: 20px 0 10px;
+}
+
+.error-icon,
+.success-icon {
+    font-size: 4rem;
+}
+
+.success-message {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.btn-home,
+.btn-another {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #18bfff 0%, #2d7ff9 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-home:hover,
+.btn-another:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(45, 127, 249, 0.4);
+}
+
+.form-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 700px;
+    overflow: hidden;
+}
+
+.form-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 50px 40px;
+    text-align: center;
+}
+
+.form-header h1 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.form-description {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.error-message {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+    color: white;
+    padding: 16px 20px;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+}
+
+.error-message button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+form {
+    padding: 40px;
+}
+
+.form-field {
+    margin-bottom: 28px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #1a1a2e;
+    font-size: 1rem;
+}
+
+.required {
+    color: #e53935;
+    margin-left: 4px;
+}
+
+.form-field input[type="text"],
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    box-sizing: border-box;
+    background: #f8f9fa;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+.form-field input.error,
+.form-field textarea.error,
+.form-field select.error {
+    border-color: #e53935;
+    background: #fff5f5;
+}
+
+.field-error {
+    display: block;
+    color: #e53935;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 14px 18px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.checkbox-label:hover {
+    background: #e9ecef;
+    border-color: #667eea;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+.file-upload {
+    background: #f8f9fa;
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.file-upload:hover {
+    border-color: #667eea;
+    background: #f0f4ff;
+}
+
+.file-upload input[type="file"] {
+    margin-bottom: 10px;
+}
+
+.file-hint {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 10px 0 0;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-submit:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-container {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .form-header {
+        padding: 30px 20px;
+    }
+
+    .form-header h1 {
+        font-size: 1.5rem;
+    }
+
+    form {
+        padding: 25px 20px;
+    }
+}

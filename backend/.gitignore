@@ -1,0 +1,84 @@
+# Dependencies
+node_modules/
+
+# ================================
+# SECURITY - SENSITIVE FILES
+# ================================
+
+# Environment variables (CRITICAL!)
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env*.local
+*.env
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.csr
+
+# Credentials and secrets
+credentials.json
+secrets.json
+config.json
+auth.json
+*.secret
+*.credentials
+service-account*.json
+google-credentials*.json
+firebase-adminsdk*.json
+airtable-*.json
+
+# API keys files
+apikeys.json
+api-keys.json
+
+# Database backups and dumps (could contain user data)
+*.sql
+*.dump
+*.bak
+*.backup
+mongodump/
+backup/
+
+# ================================
+# Application
+# ================================
+uploads/
+temp/
+tmp/
+
+# ================================
+# Logs
+# ================================
+logs/
+*.log
+npm-debug.log*
+
+# ================================
+# OS Files
+# ================================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ================================
+# IDE
+# ================================
+.idea/
+.vscode/
+*.swp
+*.swo

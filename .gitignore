@@ -1,0 +1,36 @@
+# ================================
+# ROOT LEVEL .gitignore
+# ================================
+
+# Environment files at root
+.env
+.env.*
+*.env
+
+# Sample env files with real values (keep only .example)
+!*.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Credentials
+credentials.json
+secrets.json
+*.secret
+service-account*.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Backup files
+*.bak
+*.backup
+*~
